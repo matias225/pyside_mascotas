@@ -34,7 +34,7 @@ Sólo activar con PowerShell
 ```
 Con CMD
 ```bash
-.\.venv\Scripts\activate.bat
+.\.venv1\Scripts\activate.bat
 ```
 > Confirmá que la terminal muestra `(.venv1)` al inicio de la línea antes de continuar.
  
