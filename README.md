@@ -23,13 +23,19 @@ En Windows:
 python -m venv .venv1
 .venv1\Scripts\activate
 ```
- 
 En macOS/Linux:
 ```bash
 python3.13 -m venv .venv1
 source .venv1/bin/activate
 ```
- 
+Sólo activar con PowerShell
+```power
+.\.venv1\Scripts\activate.ps1
+```
+Con CMD
+```bash
+.\.venv\Scripts\activate.bat
+```
 > Confirmá que la terminal muestra `(.venv1)` al inicio de la línea antes de continuar.
  
 ### 3) Actualizar pip e instalar dependencias
@@ -63,7 +69,7 @@ DB_PORT=3306
 DB_NAME=pyside_mascotas_db
 ```
  
-> ⚠️ Nunca subas este archivo a un repositorio público. Ya está incluido en `.gitignore`.
+> ⚠️ Nunca subir este archivo a un repositorio público. Incluirlo en `.gitignore`.
  
 ### 6) Verificar la conexión a la base de datos
  
