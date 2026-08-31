@@ -1,24 +1,15 @@
 """
 views/home_view.py
-Vista principal (Inicio): muestra el encabezado y la tabla
-con el listado de mascotas registradas. Permite iniciar la
-edición de una mascota haciendo doble clic sobre su fila.
+Vista principal (Inicio): muestra el encabezado y la tabla con el listado de mascotas registradas.
+Permite iniciar la edición de una mascota haciendo doble clic sobre su fila.
 """
-
 from PySide6.QtWidgets import (
-    QWidget,
-    QVBoxLayout,
-    QLabel,
-    QSizePolicy,
-    QTableView,
-    QHeaderView,
-    QMessageBox,
+    QWidget, QVBoxLayout, QLabel,
+    QSizePolicy, QTableView, QHeaderView
 )
 from PySide6.QtGui import QStandardItemModel, QStandardItem
 from PySide6.QtCore import Qt
-
 from services import mascota_service
-
 
 class HomeView(QWidget):
     """
@@ -26,13 +17,12 @@ class HomeView(QWidget):
     Contiene el encabezado (título + subtítulo) y la tabla con los datos.
     La tabla es de solo lectura; la edición se dispara por doble clic.
     """
-
     def __init__(self):
         super().__init__()
 
         # Referencia a la ventana principal, para navegar al formulario de edición.
         # Se asigna desde afuera (app.py) luego de instanciar esta vista.
-        self.main_window = None  # [NUEVO]
+        self.main_window = None
 
         main_layout = QVBoxLayout(self)
         main_layout.setAlignment(Qt.AlignTop)
@@ -59,18 +49,17 @@ class HomeView(QWidget):
         self.tabla.setStyleSheet("QTableView { border: none; }")
         self.tabla.setFrameShape(QTableView.NoFrame)
 
-        # [NUEVO] Tabla de solo lectura: no se puede editar directamente en celdas
+        # Tabla de solo lectura: no se puede editar directamente en celdas
         self.tabla.setEditTriggers(QTableView.NoEditTriggers)
 
-        # [NUEVO] Detectar doble clic sobre una fila para iniciar edición
+        # Detectar doble clic sobre una fila para iniciar edición
         self.tabla.doubleClicked.connect(self.al_hacer_doble_clic)
 
         main_layout.addWidget(self.tabla)
-
         self.cargar_tabla()
 
     def cargar_tabla(self):
-        """Consulta las mascotas mediante el servicio y llena el modelo del QTableView."""
+        # Consulta las mascotas mediante el servicio y llena el modelo del QTableView.
         mascotas = mascota_service.obtener_todos()
 
         modelo = QStandardItemModel()
@@ -78,10 +67,8 @@ class HomeView(QWidget):
 
         for mascota in mascotas:
             fila = [
-                QStandardItem(str(mascota.id)),
-                QStandardItem(mascota.nombre),
-                QStandardItem(mascota.especie),
-                QStandardItem(str(mascota.peso)),
+                QStandardItem(str(mascota.id)), QStandardItem(mascota.nombre),
+                QStandardItem(mascota.especie), QStandardItem(str(mascota.peso)),
             ]
             for item in fila:
                 item.setEditable(False)
@@ -93,7 +80,7 @@ class HomeView(QWidget):
         for i in range(modelo.columnCount()):
             header.setSectionResizeMode(i, QHeaderView.Stretch)
 
-    # [NUEVO] Maneja el doble clic sobre una fila de la tabla
+    # Maneja el doble clic sobre una fila de la tabla
     def al_hacer_doble_clic(self, index):
         """
         Obtiene el ID de la mascota seleccionada (columna 0 de la fila)
@@ -103,12 +90,6 @@ class HomeView(QWidget):
         fila = index.row()
         modelo = self.tabla.model()
         mascota_id = modelo.item(fila, 0).text()
-
-        # Confirmación visual temporal: se reemplazará por la navegación
-        # real al formulario precargado en la Fase 13.
-        QMessageBox.information(
-            self, "Editar mascota", f"Vas a editar la mascota con ID: {mascota_id}"
-        )
 
         if self.main_window:
             self.main_window.editar_mascota(int(mascota_id))

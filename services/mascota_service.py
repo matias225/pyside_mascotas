@@ -2,12 +2,11 @@
 services/mascota_service.py
 Capa de servicio: encapsula el acceso a datos de la entidad Mascota.
 """
-
 from database import Session
 from models.mascota import Mascota
 
 def obtener_todos():
-    """Consulta y devuelve todas las mascotas registradas en la base de datos."""
+    # Consulta y devuelve todas las mascotas registradas en la base de datos.
     session = Session()
     try:
         mascotas = session.query(Mascota).all()
@@ -17,10 +16,8 @@ def obtener_todos():
 
 def crear(datos: dict):
     """
-    Crea una nueva mascota en la base de datos.
-    'datos' debe contener las claves: nombre, especie, peso.
-    Valida que nombre y especie no estén vacíos, y que peso sea numérico.
-    Lanza ValueError si alguna validación falla.
+    Crea una nueva mascota en la base de datos. 'datos' debe contener las claves: nombre, especie, peso.
+    Valida que nombre y especie no estén vacíos, y que peso sea numérico. Lanza ValueError si alguna validación falla.
     """
     nombre = (datos.get("nombre") or "").strip()
     especie = (datos.get("especie") or "").strip()
@@ -45,10 +42,7 @@ def crear(datos: dict):
         session.close()
 
 def obtener_por_id(mascota_id: int):
-    """
-    Busca y devuelve la mascota cuyo ID coincide con el indicado.
-    Devuelve None si no existe ninguna mascota con ese ID.
-    """
+    # Busca y devuelve la mascota cuyo ID coincide con el indicado. Devuelve None si no existe ninguna mascota con ese ID.
     session = Session()
     try:
         mascota = session.query(Mascota).filter(Mascota.id == mascota_id).first()
@@ -58,9 +52,8 @@ def obtener_por_id(mascota_id: int):
 
 def actualizar(mascota_id: int, datos: dict):
     """
-    Actualiza nombre, especie y peso de la mascota indicada.
-    Valida los datos igual que crear(). Lanza ValueError si son inválidos,
-    o si no existe ninguna mascota con ese ID.
+    Actualiza nombre, especie y peso de la mascota indicada. Valida los datos igual que crear().
+    Lanza ValueError si son inválidos, o si no existe ninguna mascota con ese ID.
     """
     nombre = (datos.get("nombre") or "").strip()
     especie = (datos.get("especie") or "").strip()
@@ -90,10 +83,7 @@ def actualizar(mascota_id: int, datos: dict):
         session.close()
 
 def eliminar(mascota_id: int):
-    """
-    Elimina la mascota con el ID indicado.
-    Lanza ValueError si no existe ninguna mascota con ese ID.
-    """
+    # Elimina la mascota con el ID indicado. Lanza ValueError si no existe ninguna mascota con ese ID.
     session = Session()
     try:
         mascota = session.query(Mascota).filter(Mascota.id == mascota_id).first()

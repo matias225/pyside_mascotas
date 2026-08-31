@@ -3,7 +3,6 @@ models/mascota.py
 Modelo de datos para la tabla 'mascotas'.
 Representa a cada mascota disponible para adopción en el refugio.
 """
-
 from sqlalchemy import Column, Integer, String, Numeric
 from database import Base
 
@@ -16,7 +15,6 @@ class Mascota(Base):
         especie: especie (perro, gato, ave, etc.).
         peso: peso en kilogramos, permite decimales.
     """
-
     __tablename__ = "mascotas"
 
     id = Column(Integer, primary_key=True, autoincrement=True)

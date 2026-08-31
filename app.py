@@ -22,7 +22,7 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("🐾 PySide Mascotas")
         self.resize(1280, 720)
 
-        # [NUEVO] QStackedWidget: contenedor que permite alternar entre vistas
+        # QStackedWidget: contenedor que permite alternar entre vistas
         # sin destruirlas ni abrir ventanas nuevas
         self.stack = QStackedWidget()
         self.stack.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
@@ -38,11 +38,11 @@ class MainWindow(QMainWindow):
         self.form_view.main_window = self
         self.home_view.main_window = self
 
-        # [NUEVO] Toolbar con acciones de navegación
+        # Toolbar con acciones de navegación
         self.crear_toolbar()
 
     def crear_toolbar(self):
-        """Crea la barra de herramientas con las acciones Inicio y Agregar Mascota."""
+        # Crea la barra de herramientas con las acciones Inicio y Agregar Mascota.
         toolbar = self.addToolBar("Navegación")
 
         accion_inicio = QAction("🏠 Inicio", self)
@@ -54,25 +54,25 @@ class MainWindow(QMainWindow):
         toolbar.addAction(accion_agregar)
 
     def mostrar_inicio(self):
-        """Cambia el widget visible del stack a la vista de Inicio."""
+        # Cambia el widget visible del stack a la vista de Inicio.
         self.stack.setCurrentWidget(self.home_view)
 
     def mostrar_formulario(self):
-        """Cambia el widget visible del stack a la vista de Formulario."""
+        # Cambia el widget visible del stack a la vista de Formulario.
         self.stack.setCurrentWidget(self.form_view)
 
     def editar_mascota(self, mascota_id: int):
-        """Navega al formulario y lo precarga con los datos de la mascota indicada."""
-        self.form_view.modo_edicion(mascota_id)  # [MODIFICADO]
+        # Navega al formulario y lo precarga con los datos de la mascota indicada.
+        self.form_view.modo_edicion(mascota_id)
         self.mostrar_formulario()
 
     def agregar_mascota(self):
-        """Navega al formulario en modo alta (vacío), sin ID asociado."""
+        # Navega al formulario en modo alta (vacío), sin ID asociado.
         self.form_view.modo_alta()
         self.mostrar_formulario()
 
 def main():
-    """Inicializa la aplicación, aplica el tema oscuro y muestra la ventana."""
+    #Inicializa la aplicación, aplica el tema oscuro y muestra la ventana.
     app = QApplication(sys.argv)
     app.setStyleSheet(qdarkstyle.load_stylesheet(qt_api="pyside6"))
 
